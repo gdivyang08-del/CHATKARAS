@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chatkara's Chutney</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:        #050a10;
+      --surface:   #0b1420;
+      --card:      #0d1b2e;
+      --blue:      #0077ff;
+      --cyan:      #00e5ff;
+      --green:     #00ff8c;
+      --purple:    #9b5de5;
+      --teal:      #00c9b1;
+      --text:      #e8f4f8;
+      --muted:     #6a8fa8;
+      --border:    rgba(0,229,255,0.12);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content:'';
+      position:fixed; inset:0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events:none; z-index:0; opacity:.4;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top:0; width:100%; z-index:100;
+      padding: 1.2rem 4rem;
+      display: flex; align-items:center; justify-content:space-between;
+      background: rgba(5,10,16,0.75);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.9rem;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .logo span { color: var(--purple); -webkit-text-fill-color: var(--purple); }
+    nav ul { list-style:none; display:flex; gap:2.5rem; }
+    nav ul a {
+      text-decoration:none; color: var(--muted);
+      font-size:.9rem; font-weight:500; letter-spacing:.05em;
+      transition: color .25s;
+    }
+    nav ul a:hover { color: var(--cyan); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: #fff !important; padding: .5rem 1.4rem;
+      border-radius: 50px; font-size:.85rem !important;
+      transition: opacity .25s !important;
+    }
+    .nav-cta:hover { opacity:.8; color:#fff !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid; place-items:center;
+      padding: 8rem 4rem 4rem;
+      position: relative; overflow:hidden;
+    }
+    /* radial glow blobs */
+    #hero::after {
+      content:'';
+      position:absolute;
+      width:700px; height:700px;
+      background: radial-gradient(circle, rgba(0,119,255,.18) 0%, transparent 70%);
+      top:-100px; right:-100px;
+      animation: blobMove 8s ease-in-out infinite alternate;
+    }
+    .hero-blob2 {
+      position:absolute;
+      width:500px; height:500px;
+      background: radial-gradient(circle, rgba(155,93,229,.15) 0%, transparent 70%);
+      bottom:-80px; left:-60px;
+      animation: blobMove 10s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes blobMove {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(30px, -40px) scale(1.1); }
+    }
+    .hero-inner {
+      text-align:center; max-width:900px; position:relative; z-index:1;
+    }
+    .hero-tag {
+      display:inline-block;
+      background: rgba(0,229,255,.1); border:1px solid var(--cyan);
+      color: var(--cyan); font-size:.78rem; letter-spacing:.2em;
+      padding:.35rem 1.1rem; border-radius:50px; margin-bottom:1.8rem;
+      text-transform:uppercase;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 10vw, 9rem);
+      line-height: .95;
+      letter-spacing: 2px;
+      animation: fadeUp .8s .15s ease both;
+    }
+    .hero-title .line1 {
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .hero-title .line2 {
+      background: linear-gradient(90deg, var(--green), var(--teal));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-style:italic; font-size:1.25rem;
+      color: var(--muted); margin: 1.2rem 0 2.5rem;
+      animation: fadeUp .8s .3s ease both;
+    }
+    .hero-btns {
+      display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
+      animation: fadeUp .8s .45s ease both;
+      position:relative; z-index:2;
+    }
+    .hero-btns a, .hero-btns button {
+      text-decoration:none !important;
+      border-bottom:none !important;
+      outline:none !important;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color:#000; font-weight:700; font-size:.95rem;
+      padding:.9rem 2.4rem; border-radius:50px; border:none;
+      cursor:pointer; text-decoration:none !important;
+      transition: transform .2s, box-shadow .3s;
+      display:inline-block;
+      box-shadow: 0 0 12px rgba(0,119,255,.25), 0 0 6px rgba(0,229,255,.15);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-primary:hover {
+      transform:translateY(-3px);
+      box-shadow: 0 0 28px rgba(0,119,255,.5), 0 0 14px rgba(0,229,255,.3);
+    }
+    .btn-primary:focus, .btn-primary:active { outline:none; }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid transparent;
+      background-image: linear-gradient(var(--bg), var(--bg)),
+                        linear-gradient(135deg, var(--purple), var(--cyan), var(--blue));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      color: var(--purple);
+      font-weight: 600; font-size: .95rem;
+      padding: .9rem 2.4rem; border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none !important;
+      outline: none !important;
+      display: inline-block;
+      transition: color .3s, box-shadow .3s, transform .2s;
+      box-shadow: 0 0 12px rgba(155,93,229,.2);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-outline:hover {
+      color: var(--cyan);
+      box-shadow: 0 0 28px rgba(155,93,229,.45), 0 0 10px rgba(0,229,255,.2);
+      transform: translateY(-3px);
+    }
+    .btn-outline:focus, .btn-outline:active { outline:none; }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:.4rem;
+      color:var(--muted); font-size:.75rem; letter-spacing:.1em;
+      animation: fadeUp .8s .6s ease both;
+    }
+    .scroll-line {
+      width:1px; height:40px;
+      background: linear-gradient(to bottom, var(--cyan), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity:.3; } 50% { opacity:1; }
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 4rem; position:relative; z-index:1; }
+    .section-label {
+      font-size:.72rem; letter-spacing:.3em; text-transform:uppercase;
+      color: var(--cyan); margin-bottom:.6rem;
+    }
+    .section-title {
+      font-family:'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing:2px; line-height:1;
+      margin-bottom:1rem;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow:hidden; border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+      padding:.8rem 0; background: rgba(0,119,255,.04);
+    }
+    .marquee-track {
+      display:flex; width:max-content;
+      animation: marquee 20s linear infinite;
+    }
+    .marquee-item {
+      display:flex; align-items:center; gap:1.2rem;
+      padding:0 2.5rem; font-size:.8rem; letter-spacing:.15em; text-transform:uppercase;
+      color: var(--muted); white-space:nowrap;
+    }
+    .marquee-item .dot {
+      width:5px; height:5px; border-radius:50%;
+      background: var(--cyan);
+    }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ── ABOUT ── */
+    #about {
+      display:grid; grid-template-columns: 1fr 1fr; gap:5rem; align-items:center;
+      background:
+        radial-gradient(ellipse 60% 50% at 15% 50%, rgba(0,119,255,.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 85% 30%, rgba(155,93,229,.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 50% 90%, rgba(0,201,177,.05) 0%, transparent 70%),
+        var(--bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .about-visual {
+      position:relative;
+    }
+    .about-box {
+      background: linear-gradient(145deg, rgba(0,119,255,.05), rgba(155,93,229,.07), rgba(0,201,177,.04));
+      border:1px solid transparent;
+      background-clip: padding-box;
+      border-radius:24px;
+      padding:3rem; text-align:center;
+      position:relative; overflow:hidden;
+      box-shadow: 0 0 0 1.5px rgba(0,229,255,.2), 0 16px 40px rgba(0,119,255,.08);
+      transition: box-shadow .4s;
+    }
+    .about-box:hover {
+      box-shadow: 0 0 0 1.5px rgba(0,229,255,.4), 0 24px 60px rgba(0,119,255,.13);
+    }
+    .about-box::before {
+      content:'';
+      position:absolute; top:-80px; right:-80px;
+      width:200px; height:200px;
+      background: radial-gradient(circle, rgba(0,229,255,.07), transparent 70%);
+      animation: blobMove 6s ease-in-out infinite alternate;
+    }
+    .about-box::after {
+      content:'';
+      position:absolute; bottom:-60px; left:-60px;
+      width:160px; height:160px;
+      background: radial-gradient(circle, rgba(155,93,229,.06), transparent 70%);
+      animation: blobMove 8s ease-in-out infinite alternate-reverse;
+    }
+    .about-emoji {
+      font-size:5rem; display:block; margin-bottom:1rem;
+      filter: drop-shadow(0 0 8px rgba(0,229,255,.2));
+      animation: emojiFloat 3s ease-in-out infinite;
+    }
+    @keyframes emojiFloat {
+      0%,100% { transform:translateY(0); }
+      50%      { transform:translateY(-8px); }
+    }
+    .about-quote {
+      font-family:'Playfair Display', serif;
+      font-style:italic; font-size:1.3rem; line-height:1.6;
+      color: var(--text);
+      position:relative; z-index:1;
+    }
+    .about-quote span { color:var(--cyan); }
+    .about-box {
+      background: linear-gradient(145deg, rgba(0,119,255,.05), rgba(155,93,229,.07), rgba(0,201,177,.04));
+      border:1px solid transparent;
+      background-clip: padding-box;
+      border-radius:24px;
+      padding:3rem; text-align:center;
+      position:relative; overflow:hidden;
+      box-shadow: 0 0 0 1.5px rgba(0,229,255,.2), 0 16px 40px rgba(0,119,255,.08);
+      transition: box-shadow .4s;
+    }
+    .about-box:hover {
+      box-shadow: 0 0 0 1.5px rgba(0,229,255,.4), 0 24px 60px rgba(0,119,255,.13);
+    }
+    .about-box::before {
+      content:'';
+      position:absolute; top:-80px; right:-80px;
+      width:200px; height:200px;
+      background: radial-gradient(circle, rgba(0,229,255,.07), transparent 70%);
+      animation: blobMove 6s ease-in-out infinite alternate;
+    }
+    .about-box::after {
+      content:'';
+      position:absolute; bottom:-60px; left:-60px;
+      width:160px; height:160px;
+      background: radial-gradient(circle, rgba(155,93,229,.06), transparent 70%);
+      animation: blobMove 8s ease-in-out infinite alternate-reverse;
+    }
+    .about-em.about-text {
+      position: relative;
+      margin-top: 1.2rem;
+      padding: 1.4rem 1.4rem 1.4rem 1.8rem;
+      border-left: 2px solid rgba(0,229,255,.3);
+      border-radius: 0 16px 16px 0;
+      background: rgba(255,255,255,.02);
+      transition: border-color .3s, background .3s;
+    }
+    .about-text:hover {
+      border-left-color: var(--cyan);
+      background: rgba(0,229,255,.03);
+    }
+    .about-text::before {
+      content: '"';
+      position: absolute;
+      top: -.4rem; left: .5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      color: rgba(0,229,255,.12);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.95;
+      font-size: .93rem;
+      display: inline;
+    }
+    .about-text p::after {
+      content: ' ';
+    }
+    .about-text p + p { display: inline; }oji {
+      font-size:5rem; display:block; margin-bottom:1rem;
+      filter: drop-shadow(0 0 8px rgba(0,229,255,.2));
+      animation: emojiFloat 3s ease-in-out infinite;
+    }
+    .about-stats {
+      display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2rem;
+    }
+    .stat {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:16px; padding:1.2rem;
+      text-align:center;
+    }
+    .stat-num {
+      font-family:'Bebas Neue', sans-serif; font-size:2.2rem;
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .stat-label { font-size:.75rem; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; }
+
+    /* ── PRODUCTS ── */
+    #products { background: var(--surface); }
+    .products-header { text-align:center; margin-bottom:3.5rem; }
+    .products-header .section-title {
+      background: linear-gradient(90deg, var(--green), var(--cyan));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .products-grid {
+      display:grid; grid-template-columns:1fr; gap:1.8rem;
+      max-width:860px; margin:0 auto;
+    }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius:24px;
+      padding:0;
+      position:relative; overflow:hidden;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      cursor:pointer;
+      display:grid;
+      grid-template-columns: 260px 1fr;
+    }
+    .product-card:hover {
+      transform:translateY(-5px);
+      box-shadow: 0 24px 60px rgba(0,0,0,.5);
+    }
+    .product-card.card-blue:hover  { border-color: var(--cyan);   box-shadow: 0 24px 60px rgba(0,229,255,.12); }
+    .product-card.card-green:hover { border-color: var(--green);  box-shadow: 0 24px 60px rgba(0,255,140,.12); }
+    .product-card.card-purple:hover{ border-color: var(--purple); box-shadow: 0 24px 60px rgba(155,93,229,.12); }
+
+    /* left colour bar */
+    .product-card::before {
+      content:''; position:absolute; top:0; left:0; bottom:0; width:3px;
+      border-radius:24px 0 0 24px;
+    }
+    .card-blue::before   { background: linear-gradient(180deg, var(--blue), var(--cyan)); }
+    .card-green::before  { background: linear-gradient(180deg, var(--green), var(--teal)); }
+    .card-purple::before { background: linear-gradient(180deg, var(--purple), var(--blue)); }
+
+    /* description side */
+    .product-info {
+      padding:1.6rem 1.8rem 1.6rem 1.8rem;
+      display:flex; flex-direction:column; justify-content:space-between;
+    }
+
+    .product-badge {
+      display:inline-block; font-size:.65rem; letter-spacing:.15em; text-transform:uppercase;
+      padding:.22rem .75rem; border-radius:50px; margin-bottom:.6rem; font-weight:500;
+      width:fit-content;
+    }
+    .card-blue   .product-badge { background:rgba(0,229,255,.12); color:var(--cyan); }
+    .card-green  .product-badge { background:rgba(0,255,140,.12); color:var(--green); }
+    .card-purple .product-badge { background:rgba(155,93,229,.12); color:var(--purple); }
+
+    .product-name {
+      font-family:'Playfair Display', serif; font-size:1.25rem;
+      font-weight:700; line-height:1.2; margin-bottom:.5rem;
+    }
+    .product-desc { color:var(--muted); font-size:.84rem; line-height:1.7; }
+
+    .product-footer {
+      display:flex; align-items:center; justify-content:space-between;
+      margin-top:1.2rem; padding-top:1rem;
+      border-top:1px solid var(--border);
+    }
+    .product-price {
+      font-family:'Bebas Neue', sans-serif; font-size:1.8rem;
+      letter-spacing:1px;
+    }
+    .card-blue   .product-price { color:var(--cyan); }
+    .card-green  .product-price { color:var(--green); }
+    .card-purple .product-price { color:var(--purple); }
+    .product-price sub { font-size:.9rem; vertical-align:super; }
+
+    .btn-card {
+      width:40px; height:40px; border-radius:50%;
+      border:none; cursor:pointer;
+      display:grid; place-items:center; font-size:1.1rem;
+      transition: transform .2s;
+    }
+    .card-blue   .btn-card { background:var(--cyan);   color:#000; }
+    .card-green  .btn-card { background:var(--green);  color:#000; }
+    .card-purple .btn-card { background:var(--purple); color:#fff; }
+    .btn-card:hover { transform:scale(1.15); }
+
+    /* ── PRODUCT IMAGE ── */
+    .product-img-wrap {
+      width:100%; height:100%; min-height:220px;
+      border-radius:24px 0 0 24px; overflow:hidden;
+      position:relative; flex-shrink:0;
+    }
+    .product-img-wrap img {
+      width:100%; height:100%; object-fit:cover;
+      transition: transform .4s ease;
+    }
+    .product-card:hover .product-img-wrap img { transform:scale(1.06); }
+
+    .ingredients-panel {
+      margin-top:1rem;
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:.9rem 1rem;
+    }
+    .ingredients-title {
+      font-size:.68rem; letter-spacing:.2em; text-transform:uppercase;
+      color:var(--muted); margin-bottom:.5rem; font-weight:600;
+    }
+    .ingredients-list {
+      display:flex; flex-wrap:wrap; gap:.35rem;
+    }
+    .ing-tag {
+      font-size:.68rem; padding:.18rem .6rem; border-radius:50px;
+      background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08);
+      color:var(--muted);
+    }
+    .card-blue  .ing-tag  { border-color:rgba(0,229,255,.15); }
+    .card-green .ing-tag  { border-color:rgba(0,255,140,.15); }
+    .card-purple .ing-tag { border-color:rgba(155,93,229,.15); }
+
+    .allergy-note {
+      margin-top:.7rem;
+      display:flex; align-items:center; gap:.4rem;
+      font-size:.7rem; color:#ffb347;
+      background:rgba(255,179,71,.06); border:1px solid rgba(255,179,71,.2);
+      border-radius:8px; padding:.4rem .7rem;
+    }
+    .allergy-note span { font-size:.85rem; }
+
+    /* ── WHY US ── */
+    #why {
+      display:grid; grid-template-columns:1fr 2fr; gap:4rem; align-items:start;
+    }
+    .why-header .section-title {
+      background: linear-gradient(90deg, var(--purple), var(--cyan));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .why-header p { color:var(--muted); margin-top:.8rem; line-height:1.8; }
+    .features-grid {
+      display:flex; flex-wrap:wrap; justify-content:center; gap:1.2rem;
+    }
+    .feature {
+      background:var(--card); border:1px solid var(--border); border-radius:20px;
+      padding:1.6rem 1.4rem; width:180px; flex-shrink:0;
+      transition: border-color .3s, transform .25s, box-shadow .3s;
+      position:relative; overflow:hidden;
+    }
+    .feature:nth-child(odd)  { margin-top:0; }
+    .feature:nth-child(even) { margin-top:2rem; }
+    .feature::after {
+      content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+      border-radius:0 0 20px 20px; opacity:0;
+      transition: opacity .3s;
+    }
+    .feature:nth-child(1)::after { background: var(--green); }
+    .feature:nth-child(2)::after { background: var(--cyan); }
+    .feature:nth-child(3)::after { background: var(--purple); }
+    .feature:nth-child(4)::after { background: var(--blue); }
+    .feature:nth-child(5)::after { background: var(--teal); }
+    .feature:hover { transform:translateY(-6px); }
+    .feature:nth-child(1):hover { border-color:var(--green);  box-shadow:0 12px 40px rgba(0,255,140,.12); }
+    .feature:nth-child(2):hover { border-color:var(--cyan);   box-shadow:0 12px 40px rgba(0,229,255,.12); }
+    .feature:nth-child(3):hover { border-color:var(--purple); box-shadow:0 12px 40px rgba(155,93,229,.12); }
+    .feature:nth-child(4):hover { border-color:var(--blue);   box-shadow:0 12px 40px rgba(0,119,255,.12); }
+    .feature:nth-child(5):hover { border-color:var(--teal);   box-shadow:0 12px 40px rgba(0,201,177,.12); }
+    .feature:hover::after { opacity:1; }
+    .feature-icon { font-size:2rem; margin-bottom:.8rem; display:block; }
+    .feature h4 { font-size:.88rem; font-weight:700; margin-bottom:.4rem; }
+    .feature p  { font-size:.78rem; color:var(--muted); line-height:1.6; }
+
+    /* ── CTA BANNER ── */
+    #cta {
+      padding: 5rem 4rem;
+      background: linear-gradient(135deg, rgba(0,119,255,.08), rgba(155,93,229,.08));
+      border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+      text-align:center;
+    }
+    #cta .section-title {
+      font-size:clamp(2.5rem, 6vw, 5rem);
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--green));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      margin-bottom:1rem;
+    }
+    #cta p { color:var(--muted); max-width:500px; margin:0 auto 2rem; line-height:1.8; }
+    .contact-form {
+      display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap;
+      max-width:500px; margin:0 auto;
+    }
+    .contact-form input {
+      flex:1; min-width:220px;
+      background:rgba(255,255,255,.04); border:1px solid var(--border);
+      color:var(--text); padding:.9rem 1.3rem; border-radius:50px;
+      font-family:'DM Sans', sans-serif; font-size:.9rem;
+      outline:none; transition:border-color .25s;
+    }
+    .contact-form input:focus { border-color:var(--cyan); }
+    .contact-form input::placeholder { color:var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 4rem;
+      border-top:1px solid var(--border);
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+      gap:1.5rem;
+    }
+    .footer-logo {
+      font-family:'Bebas Neue', sans-serif; font-size:1.6rem; letter-spacing:3px;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .footer-links { display:flex; gap:2rem; }
+    .footer-links a { color:var(--muted); font-size:.85rem; text-decoration:none; transition:color .2s; }
+    .footer-links a:hover { color:var(--cyan); }
+    .footer-copy { color:var(--muted); font-size:.8rem; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(30px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* scroll-reveal via intersection observer */
+    .reveal { opacity:0; transform:translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ── POPUP & CART ── */
+    .popup-overlay {
+      display:none; position:fixed; inset:0; z-index:200;
+      background:rgba(0,0,0,.6); backdrop-filter:blur(6px);
+      align-items:center; justify-content:center;
+    }
+    .popup-overlay.open { display:flex; }
+    .popup-box {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:24px; padding:2rem; width:90%; max-width:420px;
+      position:relative; animation:fadeUp .3s ease;
+    }
+    .popup-close {
+      position:absolute; top:1rem; right:1rem;
+      background:rgba(255,255,255,.06); border:none; color:var(--text);
+      width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:1rem;
+    }
+    .popup-title {
+      font-family:'Bebas Neue',sans-serif; font-size:1.6rem;
+      letter-spacing:2px; margin-bottom:1.5rem;
+    }
+    .size-row {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:.9rem 1rem; border-radius:14px;
+      border:1px solid var(--border); margin-bottom:.7rem;
+      transition:border-color .2s;
+    }
+    .size-row:hover { border-color:var(--cyan); }
+    .size-info { display:flex; flex-direction:column; gap:.15rem; }
+    .size-label { font-size:.9rem; font-weight:600; }
+    .size-price { font-size:.8rem; color:var(--muted); }
+    .qty-ctrl { display:flex; align-items:center; gap:.7rem; }
+    .qty-btn {
+      width:30px; height:30px; border-radius:50%;
+      border:1px solid var(--border); background:transparent;
+      color:var(--text); cursor:pointer; font-size:1.1rem;
+      display:grid; place-items:center; transition:background .2s;
+    }
+    .qty-btn:hover { background:var(--cyan); color:#000; border-color:var(--cyan); }
+    .qty-num { font-size:.95rem; font-weight:600; min-width:20px; text-align:center; }
+    .popup-add-btn {
+      width:100%; margin-top:1.2rem;
+      background:linear-gradient(135deg,var(--blue),var(--cyan));
+      color:#000; font-weight:700; font-size:.95rem;
+      padding:.85rem; border-radius:50px; border:none; cursor:pointer;
+      transition:opacity .2s;
+    }
+    .popup-add-btn:hover { opacity:.85; }
+
+    /* cart drawer */
+    .cart-drawer {
+      position:fixed; top:0; right:-420px; width:420px; max-width:95vw;
+      height:100vh; background:var(--card);
+      border-left:1px solid var(--border); z-index:300;
+      display:flex; flex-direction:column;
+      transition:right .35s cubic-bezier(.4,0,.2,1);
+    }
+    .cart-drawer.open { right:0; }
+    .cart-header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:1.5rem 1.5rem 1rem;
+      border-bottom:1px solid var(--border);
+    }
+    .cart-header h3 {
+      font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:2px;
+    }
+    .cart-close {
+      background:rgba(255,255,255,.06); border:none; color:var(--text);
+      width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:1rem;
+    }
+    .cart-items { flex:1; overflow-y:auto; padding:1rem 1.5rem; }
+    .cart-empty { color:var(--muted); text-align:center; margin-top:3rem; font-size:.9rem; }
+    .cart-item {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:.9rem 0; border-bottom:1px solid var(--border);
+    }
+    .cart-item-info .ci-name { font-size:.9rem; font-weight:600; }
+    .cart-item-info .ci-size { font-size:.78rem; color:var(--muted); margin-top:.15rem; }
+    .cart-item-right { display:flex; align-items:center; gap:.8rem; }
+    .ci-price { font-size:.9rem; font-weight:700; color:var(--cyan); min-width:60px; text-align:right; }
+    .ci-remove {
+      background:transparent; border:none; color:var(--muted);
+      cursor:pointer; font-size:1rem; transition:color .2s;
+    }
+    .ci-remove:hover { color:#ff4d4d; }
+    .cart-footer {
+      padding:1.2rem 1.5rem;
+      border-top:1px solid var(--border);
+    }
+    .cart-total {
+      display:flex; justify-content:space-between; align-items:center;
+      margin-bottom:1rem;
+    }
+    .cart-total span:first-child { color:var(--muted); font-size:.9rem; }
+    .cart-total span:last-child {
+      font-family:'Bebas Neue',sans-serif; font-size:1.6rem;
+      color:var(--green);
+    }
+    .cart-checkout {
+      width:100%;
+      background:linear-gradient(135deg,var(--green),var(--teal));
+      color:#000; font-weight:700; font-size:.95rem;
+      padding:.85rem; border-radius:50px; border:none; cursor:pointer;
+    }
+    .cart-badge {
+      position:absolute; top:-6px; right:-6px;
+      background:var(--green); color:#000;
+      font-size:.65rem; font-weight:800;
+      width:18px; height:18px; border-radius:50%;
+      display:none; place-items:center;
+    }
+    .cart-badge.show { display:grid; }
+
+    /* ── RESPONSIVE ── */
+    .mobile-nav-toggle { display: none; }
+    @media (max-width:900px) {
+      nav { padding:1rem 1.5rem; }
+      nav ul { 
+  display: none; 
+  position: absolute; top: 60px; left: 0; width: 100%; 
+  background: var(--bg); flex-direction: column; 
+  padding: 2rem; gap: 1.5rem; align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+nav ul.show { display: flex; }
+.mobile-nav-toggle { 
+  display: block; font-size: 1.5rem; cursor: pointer; color: var(--cyan); 
+}
+/* Ensure Cart Button stays visible on mobile */
+nav ul li:last-child { margin-top: 1rem; }
+
+      section { padding:3.5rem 1.2rem; }
+      #hero { padding:6rem 1.2rem 2.5rem; }
+      #about, #why { grid-template-columns:1fr; gap:2rem; }
+      footer { flex-direction:column; text-align:center; }
+      .footer-links { flex-wrap:wrap; justify-content:center; }
+
+      /* product card stacks image top, info bottom on mobile */
+      .product-card {
+        grid-template-columns: 1fr;
+        grid-template-rows: 220px auto;
+      }
+      .product-img-wrap {
+        border-radius: 24px 24px 0 0;
+        min-height: 220px;
+      }
+      .product-card::before {
+        top:0; left:0; right:0; bottom:auto;
+        width:100%; height:3px;
+        border-radius: 24px 24px 0 0;
+      }
+      .product-info { padding: 1.2rem 1.2rem 1.4rem; }
+      .product-name { font-size:1.1rem; }
+
+      /* why us stacks */
+      #why { grid-template-columns:1fr; }
+      .features-grid { gap:.8rem; }
+      .feature { width:calc(50% - .4rem); }
+      .feature:nth-child(even) { margin-top:0; }
+
+      /* hero buttons full width */
+      .hero-btns { flex-direction:column; align-items:center; }
+      .btn-primary, .btn-outline { width:100%; max-width:300px; text-align:center; }
+
+      /* about section */
+      .about-box { padding:2rem 1.4rem; }
+      .about-emoji { font-size:3.5rem; }
+
+      /* cta form */
+      #cta { padding:3.5rem 1.2rem; }
+      #cta > div { padding:0 .2rem; }
+
+      /* footer */
+      footer { padding:2rem 1.2rem; }
+      footer > div[style] { text-align:center !important; }
+    }
+
+    @media (max-width:480px) {
+      .hero-title { font-size:clamp(3rem,14vw,5rem); }
+      .hero-sub { font-size:1rem; }
+      .section-title { font-size:clamp(2rem,8vw,3rem); }
+      .feature { width:100%; }
+      .product-img-wrap { min-height:180px; }
+      nav { padding:.8rem 1rem; }
+      .logo { font-size:1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Chatkara<span>'s</span> Chutney</div>
+<div class="mobile-nav-toggle" onclick="toggleMenu()">☰</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li>
+        <button onclick="openCart()" style="background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border:none;padding:.5rem 1.4rem;border-radius:50px;font-size:.85rem;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:.5rem;position:relative;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Cart
+          <span id="nav-badge" class="cart-badge">0</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-blob2"></div>
+    <div class="hero-inner">
+      <span class="hero-tag">✦ Handcrafted in India ✦</span>
+      <h1 class="hero-title">
+        <span class="line1">CHATKARA'S</span><br>
+        <span class="line2">CHUTNEY</span>
+      </h1>
+      <p class="hero-sub">THE MAGIC OF TASTE THAT <span style="color:var(--cyan)">REMINDS YOU OF HOME</span></p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">Explore Products</a>
+        <a href="#cta" class="btn-outline">Order Online</a>
+      </div>
+    </div>
+    
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <!-- duplicated for seamless loop -->
+      <span class="marquee-item"><span class="dot"></span>Singdana Chutney</span>
+      <span class="marquee-item"><span class="dot"></span>Garlic Dry Chutney</span>
+      <span class="marquee-item"><span class="dot"></span>Garlic Wet Chutney</span>
+      <span class="marquee-item"><span class="dot"></span>100% Natural</span>
+      <span class="marquee-item"><span class="dot"></span>No Preservatives</span>
+      <span class="marquee-item"><span class="dot"></span>Made with Love</span>
+      <span class="marquee-item"><span class="dot"></span>Authentic Taste</span>
+      <span class="marquee-item"><span class="dot"></span>Singdana Chutney</span>
+      <span class="marquee-item"><span class="dot"></span>Garlic Dry Chutney</span>
+      <span class="marquee-item"><span class="dot"></span>Garlic Wet Chutney</span>
+      <span class="marquee-item"><span class="dot"></span>100% Natural</span>
+      <span class="marquee-item"><span class="dot"></span>No Preservatives</span>
+      <span class="marquee-item"><span class="dot"></span>Made with Love</span>
+      <span class="marquee-item"><span class="dot"></span>Authentic Taste</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-visual reveal">
+      <div class="about-box">
+        <span class="about-emoji">🌶️</span>
+        <p class="about-quote">
+          Made with a <span>Mother's Love</span> — the taste that brings people back to the table.
+        </p>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title" style="background:linear-gradient(135deg,var(--cyan),var(--purple),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Made with a <br>Mother's Love</h2>
+      <div class="about-text">
+        <p>What started as a simple part of our daily kitchen routine slowly became something much bigger. At Chatkara's Chutney, every recipe was born from the warmth of a mother's care — the kind of taste that brings people together around the table and turns ordinary meals into comforting memories.</p>
+        <p>Our chutneys were never created in factories or inspired by trends. They were made at home, with love, patience, and a passion for feeding people the most honest flavours possible. Friends, relatives, and guests kept asking for "just one more Katori," and that everyday homemade taste soon began its journey from our kitchen to countless others.</p>
+        <p>Today, Chatkara's Chutney carries the same emotion in every batch. From our home in Gujarat to kitchens across the world, our mission is simple: to share the magic of homemade taste with everyone, one spoonful at a time.</p>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="products-header reveal">
+      <p class="section-label">Our Collection</p>
+      <h2 class="section-title">The Chutney Trio</h2>
+      <p style="color:var(--muted);max-width:500px;margin:.8rem auto 0;line-height:1.8;font-size:.95rem;">Three distinct personalities. One unforgettable taste story.</p>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Card 1 -->
+      <div class="product-card card-blue reveal">
+        <div class="product-img-wrap">
+          <img src="SINGDANA.jpg" alt="Singdana Chutney" />
+        </div>
+        <div class="product-info">
+          <div>
+            <span class="product-badge">Dry Form</span>
+            <h3 class="product-name">Singdana Chutney</h3>
+            <p class="product-desc">Roasted peanut chutney blended with hand-ground spices. Perfect sprinkled on roti, dahi, or straight from the jar.</p>
+            <div class="ingredients-panel">
+              <div class="ingredients-title">Ingredients</div>
+              <div class="ingredients-list">
+                <span class="ing-tag">Singdana (Peanuts)</span>
+                <span class="ing-tag">Dry Red Chilly</span>
+                <span class="ing-tag">Cumin</span>
+                <span class="ing-tag">Coconut Powder</span>
+                <span class="ing-tag">Sesame Seeds</span>
+                <span class="ing-tag">Edible Oil</span>
+                <span class="ing-tag">Asafoetida (Hing)</span>
+                <span class="ing-tag">Salt</span>
+              </div>
+              <div class="allergy-note"><span>⚠️</span> Allergy Caution: Contains Peanuts</div>
+            </div>
+          </div>
+          <div class="product-footer">
+            <div class="product-price"><sub>₹</sub>99</div>
+            <button class="btn-card" onclick="openPopup('Singdana Chutney')">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="product-card card-green reveal">
+        <div class="product-img-wrap">
+          <img src="GARLIC_D.jpg" alt="Garlic Dry Chutney" />
+        </div>
+        <div class="product-info">
+          <div>
+            <span class="product-badge">Dry Form</span>
+            <h3 class="product-name">Garlic Chutney<br><small style="font-size:.75rem;font-weight:400;font-style:italic;">Dry</small></h3>
+            <p class="product-desc">A fiery, aromatic dry garlic chutney with deep smoky notes. Pairs spectacularly with vada pav, dabeli, or any chaat.</p>
+            <div class="ingredients-panel">
+              <div class="ingredients-title">Ingredients</div>
+              <div class="ingredients-list">
+                <span class="ing-tag">Garlic</span>
+                <span class="ing-tag">Dry Red Chilly</span>
+                <span class="ing-tag">Salt</span>
+                <span class="ing-tag">Cumin</span>
+                <span class="ing-tag">Green Coriander</span>
+              </div>
+            </div>
+          </div>
+          <div class="product-footer">
+            <div class="product-price"><sub>₹</sub>89</div>
+            <button class="btn-card" onclick="openPopup('Garlic Chutney Dry')">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="product-card card-purple reveal">
+        <div class="product-img-wrap">
+          <img src="GARLIC_W.jpg" alt="Garlic Wet Chutney" />
+        </div>
+        <div class="product-info">
+          <div>
+            <span class="product-badge">Wet Form</span>
+            <h3 class="product-name">Garlic Chutney<br><small style="font-size:.75rem;font-weight:400;font-style:italic;">Wet</small></h3>
+            <p class="product-desc">Our signature wet garlic chutney — thick, bold, intensely flavourful. Slather it on bread, sandwiches, or serve as a dip.</p>
+            <div class="ingredients-panel">
+              <div class="ingredients-title">Ingredients</div>
+              <div class="ingredients-list">
+                <span class="ing-tag">Garlic</span>
+                <span class="ing-tag">Dry Red Chilly</span>
+                <span class="ing-tag">Water</span>
+                <span class="ing-tag">Butter</span>
+                <span class="ing-tag">Edible Oil</span>
+                <span class="ing-tag">Green Coriander</span>
+                <span class="ing-tag">Salt</span>
+                <span class="ing-tag">Cumin</span>
+              </div>
+            </div>
+          </div>
+          <div class="product-footer">
+            <div class="product-price"><sub>₹</sub>109</div>
+            <button class="btn-card" onclick="openPopup('Garlic Chutney Wet')">→</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="why-header reveal">
+      <p class="section-label">Why Chatkara's</p>
+      <h2 class="section-title">The Difference<br>is Real</h2>
+      <p>We don't cut corners. Every ingredient is chosen for flavour, every batch is tested for quality. That's the Chatkara promise.</p>
+    </div>
+    <div class="features-grid reveal">
+      <div class="feature">
+        <span class="feature-icon">🌿</span>
+        <h4>All-Natural</h4>
+        <p>No artificial colours, flavours, or preservatives. Ever.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">👩‍🍳</span>
+        <h4>Small Batch</h4>
+        <p>Made in small quantities so every jar is fresh and full of life.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">📦</span>
+        <h4>Hygienic Packing</h4>
+        <p>Sealed and packed under strict hygienic conditions for your safety.</p>
+      </div>
+      
+      <div class="feature">
+        <span class="feature-icon">💚</span>
+        <h4>Vegan Friendly</h4>
+        <p>All our products are 100% plant-based and cruelty-free.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🏆</span>
+        <h4>Authentic Recipe</h4>
+        <p>Generational recipes that have stood the test of time and taste.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title reveal">Ready to Order?</h2>
+    <p class="reveal" style="color:var(--muted);max-width:500px;margin:.5rem auto 2rem;line-height:1.8;">Fill in your details and we'll get back to you — or send directly to our WhatsApp!</p>
+    <div style="max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:1rem;" class="reveal">
+      <input id="cf-name" type="text" placeholder="Your Name"
+        style="background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);padding:.9rem 1.3rem;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .25s;width:100%;"
+        onfocus="this.style.borderColor='var(--cyan)'" onblur="this.style.borderColor='var(--border)'"/>
+      <input id="cf-mobile" type="tel" placeholder="Mobile Number (WhatsApp)"
+        style="background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);padding:.9rem 1.3rem;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .25s;width:100%;"
+        onfocus="this.style.borderColor='var(--cyan)'" onblur="this.style.borderColor='var(--border)'"/>
+      <input id="cf-city" type="text" placeholder="Your City"
+        style="background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);padding:.9rem 1.3rem;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .25s;width:100%;"
+        onfocus="this.style.borderColor='var(--cyan)'" onblur="this.style.borderColor='var(--border)'"/>
+      <textarea id="cf-msg" placeholder="Your message or order details..."
+        rows="4"
+        style="background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);padding:.9rem 1.3rem;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;resize:vertical;transition:border-color .25s;width:100%;"
+        onfocus="this.style.borderColor='var(--cyan)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+      <button class="btn-primary" onclick="sendWhatsApp()" style="width:100%;text-align:center;padding:1rem;">
+        Send via WhatsApp 💬
+      </button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Chatkara's Chutney</div>
+    
+    <div style="text-align:right;">
+      <p style="color:var(--cyan);font-size:.78rem;letter-spacing:.05em;margin-bottom:.3rem;">For any query please call us</p>
+      <p style="color:var(--muted);font-size:.75rem;margin-bottom:.5rem;">Mon – Sat &nbsp;|&nbsp; 10:30 AM – 6:30 PM</p>
+      <p style="color:var(--muted);font-size:.82rem;">📞 +91 96872 34838</p>
+      <p style="color:var(--muted);font-size:.82rem;">✉️ chatkaraschutney@email.com</p>
+      <p class="footer-copy" style="margin-top:.4rem;">© 2025 Chatkara's Chutney. Made with 🧄 in India.</p>
+    </div>
+  </footer>
+
+  <!-- IMAGE LIGHTBOX -->
+<div class="popup-overlay" id="image-lightbox" onclick="closeLightbox()">
+  <div class="lightbox-content">
+    <img id="lightbox-img" src="" alt="Full View">
+    <button class="popup-close" style="top:20px; right:20px;">✕</button>
+  </div>
+</div>
+
+  <!-- PRODUCT POPUP -->
+  <div class="popup-overlay" id="popup-overlay" onclick="closePopupOutside(event)">
+    <div class="popup-box" id="popup-box">
+      <button class="popup-close" onclick="closePopup()">✕</button>
+      <div class="popup-title" id="popup-product-name">Product</div>
+      <div id="popup-sizes"></div>
+      <button class="popup-add-btn" onclick="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="cart-empty">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total">₹0</span>
+      </div>
+      <button class="cart-checkout" onclick="whatsappOrder()">Checkout via WhatsApp →</button>
+    </div>
+  </div>
+
+  <!-- PRODUCT POPUP -->
+  <div class="popup-overlay" id="popup-overlay" onclick="closePopupOutside(event)">
+    <div class="popup-box" id="popup-box">
+      <button class="popup-close" onclick="closePopup()">✕</button>
+      <div class="popup-title" id="popup-product-name">Product</div>
+      <div id="popup-sizes"></div>
+      <button class="popup-add-btn" onclick="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="cart-empty">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total">₹0</span>
+      </div>
+      <button class="cart-checkout" onclick="whatsappOrder()">Checkout via WhatsApp →</button>
+    </div>
+  </div>
+
+  <!-- SCROLL REVEAL SCRIPT -->
+  <script>
+    function toggleMenu() {
+  document.querySelector('nav ul').classList.toggle('show');
+}
+
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('image-lightbox').classList.add('open');
+}
+
+function closeLightbox() {
+  document.getElementById('image-lightbox').classList.remove('open');
+}
+
+    /* ── SCROLL REVEAL ── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ── PRODUCT DATA ── */
+    const YOUR_WHATSAPP = '+91 96872 34838'; // ← put your number here
+
+    const products = {
+      'Singdana Chutney':    [{ size:'100 gm', price:59 },{ size:'200 gm', price:109 },{ size:'500 gm', price:249 },{ size:'1 kg', price:469 }],
+      'Garlic Chutney Dry':  [{ size:'100 gm', price:49 },{ size:'200 gm', price:89 },{ size:'500 gm', price:209 },{ size:'1 kg', price:389 }],
+      'Garlic Chutney Wet':  [{ size:'100 gm', price:69 },{ size:'200 gm', price:129 },{ size:'500 gm', price:299 },{ size:'1 kg', price:549 }],
+    };
+
+    let currentProduct = '';
+    let quantities = {};
+    let cart = [];
+
+    /* ── POPUP ── */
+    function openPopup(name) {
+      currentProduct = name;
+      quantities = { '100 gm':0, '200 gm':0, '500 gm':0, '1 kg':0 };
+      document.getElementById('popup-product-name').textContent = name;
+      renderSizes();
+      document.getElementById('popup-overlay').classList.add('open');
+    }
+    function closePopup() { document.getElementById('popup-overlay').classList.remove('open'); }
+    function closePopupOutside(e) { if (e.target.id === 'popup-overlay') closePopup(); }
+
+    function renderSizes() {
+      const sizes = products[currentProduct];
+      document.getElementById('popup-sizes').innerHTML = sizes.map(s => `
+        <div class="size-row">
+          <div class="size-info">
+            <span class="size-label">${s.size}</span>
+            <span class="size-price">₹${s.price}</span>
+          </div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty('${s.size}',-1)">−</button>
+            <span class="qty-num" id="qty-${s.size.replace(' ','_')}">${quantities[s.size]}</span>
+            <button class="qty-btn" onclick="changeQty('${s.size}',1)">+</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function changeQty(size, delta) {
+      quantities[size] = Math.max(0, (quantities[size] || 0) + delta);
+      const el = document.getElementById('qty-' + size.replace(' ','_'));
+      if (el) el.textContent = quantities[size];
+    }
+
+    function addToCart() {
+      const sizes = products[currentProduct];
+      let added = false;
+      sizes.forEach(s => {
+        if (quantities[s.size] > 0) {
+          const existing = cart.find(c => c.product === currentProduct && c.size === s.size);
+          if (existing) existing.qty += quantities[s.size];
+          else cart.push({ product: currentProduct, size: s.size, price: s.price, qty: quantities[s.size] });
+          added = true;
+        }
+      });
+      if (added) { updateBadge(); closePopup(); openCart(); }
+      else { alert('Please add at least one item.'); }
+    }
+
+    /* ── CART ── */
+    function openCart() { renderCart(); document.getElementById('cart-drawer').classList.add('open'); }
+    function closeCart() { document.getElementById('cart-drawer').classList.remove('open'); }
+
+    function renderCart() {
+      const el = document.getElementById('cart-items');
+      if (!cart.length) { el.innerHTML = '<p class="cart-empty">Your cart is empty.</p>'; document.getElementById('cart-total').textContent = '₹0'; return; }
+      el.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <div class="ci-name">${item.product}</div>
+            <div class="ci-size">${item.size}</div>
+          </div>
+          <div class="cart-item-right" style="display:flex;align-items:center;gap:.6rem;">
+            <button class="qty-btn" onclick="cartChangeQty(${i},-1)" style="width:26px;height:26px;font-size:.95rem;">−</button>
+            <span style="font-size:.9rem;font-weight:600;min-width:18px;text-align:center;">${item.qty}</span>
+            <button class="qty-btn" onclick="cartChangeQty(${i},1)" style="width:26px;height:26px;font-size:.95rem;">+</button>
+            <span class="ci-price">₹${item.price * item.qty}</span>
+            <button class="ci-remove" onclick="removeItem(${i})">✕</button>
+          </div>
+        </div>`).join('');
+      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      document.getElementById('cart-total').textContent = '₹' + total;
+    }
+
+    function removeItem(i) { cart.splice(i, 1); updateBadge(); renderCart(); }
+    function cartChangeQty(i, delta) {
+      cart[i].qty = Math.max(1, cart[i].qty + delta);
+      updateBadge(); renderCart();
+    }
+
+    function updateBadge() {
+      const total = cart.reduce((s, c) => s + c.qty, 0);
+      const badge = document.getElementById('nav-badge');
+      badge.textContent = total;
+      badge.classList.toggle('show', total > 0);
+    }
+
+    /* ── WHATSAPP ORDER FROM CART ── */
+    function whatsappOrder() {
+      if (!cart.length) { alert('Your cart is empty!'); return; }
+      let msg = '🛒 *Order from Chatkara\'s Chutney*\n\n';
+      cart.forEach(c => { msg += `• ${c.product} (${c.size}) × ${c.qty} = ₹${c.price * c.qty}\n`; });
+      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      msg += `\n*Total: ₹${total}*`;
+      window.open('https://wa.me/' + YOUR_WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    /* ── WHATSAPP FROM CONTACT FORM ── */
+    function sendWhatsApp() {
+      const name   = document.getElementById('cf-name').value.trim();
+      const mobile = document.getElementById('cf-mobile').value.trim();
+      const city   = document.getElementById('cf-city').value.trim();
+      const msg    = document.getElementById('cf-msg').value.trim();
+      if (!name || !mobile) { alert('Please enter your name and mobile number.'); return; }
+      const text = `👋 *New Enquiry – Chatkara's Chutney*\n\n*Name:* ${name}\n*Mobile:* ${mobile}\n*City:* ${city}\n\n*Message:*\n${msg}`;
+      window.open('https://wa.me/' + YOUR_WHATSAPP + '?text=' + encodeURIComponent(text), '_blank');
+    }
+  </script>
+
+</body>
+</html>
